@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront pricing and contact configuration (single row at global).",
+      "type": "object",
+      "properties": {
+        "usd_to_uzs": {
+          "type": "number",
+          "description": "Global USD to UZS exchange rate used to compute rounded UZS prices."
+        },
+        "telegram_username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_]+$",
+          "description": "Store Telegram username without leading @."
+        },
+        "showroom_phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32,
+          "description": "Nukus showroom contact phone number."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last rate or config update."
+        }
+      },
+      "required": ["usd_to_uzs", "telegram_username", "showroom_phone", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Electronics catalog item with base USD price and technical specs.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe product slug."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Full product title."
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Hardware brand name."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Free-text product category label or built-in preset identifier."
+        },
+        "segment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Category-adaptive buyer segment or product tier."
+        },
+        "base_price_usd": {
+          "type": "number",
+          "description": "Base imported price in USD."
+        },
+        "in_stock": {
+          "type": "boolean",
+          "description": "Whether the unit is currently in stock in Nukus showroom."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the item is featured first."
+        },
+        "installment_months": {
+          "type": "number",
+          "description": "Installment plan duration in months (0 if unavailable)."
+        },
+        "image_url": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Uploaded product photo (/uploads/...), local asset path (/src/assets/images/...), or HTTPS product image URL."
+        },
+        "specs": {
+          "type": "object",
+          "description": "Structured hardware specifications."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "segment",
+        "base_price_usd",
+        "in_stock",
+        "featured",
+        "installment_months",
+        "image_url",
+        "specs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Customer availability/pre-order inquiry with silent UTM attribution.",
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "product_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "customer_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "telegram_handle": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["kaa", "ru"]
+        },
+        "page_url": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "utm_source": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "utm_campaign": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "utm_term": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gclid": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"]
+        },
+        "estimated_uzs": {
+          "type": "number"
+        },
+        "base_price_usd": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "product_id",
+        "product_name",
+        "customer_name",
+        "phone",
+        "telegram_handle",
+        "lang",
+        "page_url",
+        "utm_source",
+        "utm_campaign",
+        "utm_term",
+        "gclid",
+        "status",
+        "estimated_uzs",
+        "base_price_usd",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin access allowlist keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymous storefront visit and product Quick View watch event.",
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "type": "string",
+          "enum": ["storefront_visit", "product_view"],
+          "description": "Interaction kind recorded from public storefront."
+        },
+        "product_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Watched product ID, or __storefront__ for storefront visits."
+        },
+        "product_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Product display title at time of view, or Storefront."
+        },
+        "visitor_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Anonymous persistent browser visitor token."
+        },
+        "day_key": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Local YYYY-MM-DD calendar date of the view event."
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["kaa", "ru"],
+          "description": "Storefront language active during the visit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "event_type",
+        "product_id",
+        "product_name",
+        "visitor_id",
+        "day_key",
+        "lang",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global exchange rate and store contact settings (public read, admin write)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Electronics product catalog (public read/list, admin write)."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Customer pre-order leads with PII (public create only, admin read/list/update/delete)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified admin allowlist documents."
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Anonymous storefront visit and Quick View watch logs (public create only, admin read/list/delete)."
+    }
+  }
+}

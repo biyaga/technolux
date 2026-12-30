@@ -1,0 +1,6 @@
+{
+  "name": "TechnoLux Nukus",
+  "description": "Bilingual Karakalpak and Russian catalog-and-lead showroom for laptops, gaming PCs, and accessories in Nukus with dynamic USD-to-UZS pricing and Telegram lead alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
